@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dictionary App</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="main-container">
+      <header class="nav-header">
+        <img src="icon-dice.svg" alt="logo" />
+        <div class="nav-right">
+          <span class="font-selector">Serif ▾</span>
+          <div class="theme-toggle">
+            <div class="toggle-bar"></div>
+            <span class="moon-icon">🌙</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="search-section">
+        <input
+          type="text"
+          class="search-input"
+          placeholder="Search for any word..."
+        />
+        <span class="search-icon">🔍</span>
+      </div>
+
+      <div class="word-header">
+        <div class="word-text">
+          <h1 class="output">keyboard</h1>
+          <p class="phonetic">/ˈkiːbɔːd/</p>
+        </div>
+        <button class="play-btn">▶</button>
+      </div>
+
+      <section class="meaning-section">
+        <div class="part-of-speech">
+          <span>noun</span>
+          <hr />
+        </div>
+        <h3 class="meaning-title">Meaning</h3>
+        <ul class="meaning-list">
+          <li class="means1">
+            (etc.) A set of keys used to operate a typewriter, computer etc.
+          </li>
+        </ul>
+        <div class="synonyms">
+          <span>Synonyms</span>
+          <span class="synonym-word">electronic keyboard</span>
+        </div>
+      </section>
+
+      <section class="meaning-section">
+        <div class="part-of-speech">
+          <span>verb</span>
+          <hr />
+        </div>
+        <h3 class="meaning-title">Meaning</h3>
+        <ul class="meaning-list">
+          <li class="means2">To type on a computer keyboard.</li>
+          <p class="example">
+            "Keyboarding is the part of this job I hate the most."
+          </p>
+        </ul>
+      </section>
+
+      <hr class="footer-divider" />
+    </div>
+    <script>
+      let search = document.querySelector(".search-input");
+      let output = document.querySelector(".output");
+      let icon = document.querySelector(".search-icon");
+      let meansone = document.querySelector(".means1");
+      let meanstwo = document.querySelector(".means2");
+      let synonym = document.querySelector(".synonym-word");
+      let phonetic = document.querySelector(".phonetic");
+      let play = document.querySelector(".play-btn");
+      let audio;
+      icon.addEventListener("click", async function add() {
+        let URL = `https://api.dictionaryapi.dev/api/v2/entries/en/${search.value}`;
+        let promise = await fetch(URL);
+        let data = await promise.json();
+        console.log(data);
+        output.textContent = search.value;
+        meansone.textContent = data[0].meanings[0].definitions[0].definition;
+        meanstwo.textContent = data[0].meanings[1].definitions[1].definition;
+        synonym.textContent = data[0].meanings[0].synonyms[0];
+        phonetic.textContent = data[0].phonetics[0].text;
+        audio = new Audio(data[0].phonetics[0].audio);
+      });
+    </script>
+  </body>
+</html>
